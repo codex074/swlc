@@ -16,6 +16,7 @@
     "build:desktop": "npm run build && electron-builder",
     "pack": "npm run build && electron-builder --dir",
     "lint": "eslint .",
+    "test": "node --test test/regression.test.mjs",
     "preview": "vite preview",
     "predeploy": "npm run build:web",
     "deploy": "gh-pages -d dist"

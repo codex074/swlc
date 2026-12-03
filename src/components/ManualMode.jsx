@@ -3,7 +3,9 @@ import Swal from 'sweetalert2';
 import DayCard from './DayCard';
 import PillModal from './PillModal';
 import MedicationInstructions from './MedicationInstructions';
+import { PillVisual } from './Pill';
 import { calculateDailyDose } from '../utils/pillCalculator';
+import { THAI_DAYS, DAY_HEADER_COLORS, FLOAT_TOLERANCE } from '../utils/constants';
 
 export default function ManualMode({ dayOrder, dateConfig, onPrint }) {
     const [manualSchedule, setManualSchedule] = useState([[], [], [], [], [], [], []]);
@@ -113,7 +115,7 @@ export default function ManualMode({ dayOrder, dateConfig, onPrint }) {
 
             {/* Manual Summary Card */}
             <div className="section-card rounded-lg shadow-md p-6" id="manual-summary-card">
-                <div className="flex justify-between items-center mb-4">
+                <div className="flex justify-between items-center mb-4 no-print">
                     <h3 className="text-xl font-semibold text-gray-800">สรุปและวิธีกินยา</h3>
                     {totalWeeklyDose > 0 && (
                         <button
@@ -128,8 +130,47 @@ export default function ManualMode({ dayOrder, dateConfig, onPrint }) {
                     )}
                 </div>
 
+                {/* Weekly grid (also shown on the printed label) */}
+                {(totalWeeklyDose > 0 || manualSchedule.flat().length > 0) && (
+                    <div className="grid grid-cols-7 gap-1 mb-4">
+                        {Array.from({ length: 7 }).map((_, i) => {
+                            const dayIndex = (startDay + i) % 7;
+                            const dose = dailyDoses[dayIndex];
+                            const isDayOff = dose < FLOAT_TOLERANCE;
+
+                            return (
+                                <div
+                                    key={dayIndex}
+                                    className={`border ${isDayOff ? 'border-red-300' : 'border-gray-200'} rounded-xl day-card overflow-hidden`}
+                                >
+                                    <div className={`font-bold text-center py-1 text-sm ${DAY_HEADER_COLORS[dayIndex]} text-white`}>
+                                        {THAI_DAYS[dayIndex]}
+                                    </div>
+                                    <div className={`${isDayOff ? 'bg-gray-50' : 'bg-white'} p-2 text-center min-h-[80px] flex flex-col justify-center`}>
+                                        <div className="text-xs text-gray-700 font-medium mb-2">
+                                            {!isDayOff && `${dose.toFixed(2)} mg`}
+                                        </div>
+                                        {isDayOff ? (
+                                            <div className="text-center">
+                                                <div className="text-2xl mb-1">🚫</div>
+                                                <div className="text-red-600 font-bold text-xs">หยุดยา</div>
+                                            </div>
+                                        ) : (
+                                            <div className="text-center">
+                                                <PillVisual combo={manualSchedule[dayIndex]} />
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                )}
+
                 {totalWeeklyDose > 0 || manualSchedule.flat().length > 0 ? (
-                    <MedicationInstructions option={manualOption} dateConfig={dateConfig} />
+                    <div className="border-t pt-4">
+                        <MedicationInstructions option={manualOption} dateConfig={dateConfig} />
+                    </div>
                 ) : (
                     <div className="text-center text-gray-500 p-4">ยังไม่มีการจัดยา</div>
                 )}

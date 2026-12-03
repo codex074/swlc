@@ -103,7 +103,7 @@ export default function PatientLabel({ schedule }) {
         if (combo.length === 0) return null;
 
         return combo.map((pill, idx) => (
-            <div key={idx} className="flex justify-center">
+            <div key={idx} className="flex flex-wrap justify-center">
                 <PillVisual combo={[pill]} />
             </div>
         ));
@@ -123,11 +123,11 @@ export default function PatientLabel({ schedule }) {
                         ฉลากยาวาร์ฟาริน
                     </h1>
                     <p className="text-sm text-gray-600">
-                        ขนาดยารวม {totalWeeklyDose.toFixed(2)} mg/สัปดาห์
+                        ขนาดยารวม {totalWeeklyDose.toFixed(1)} มก./สัปดาห์
                     </p>
                     {schedule.t && (
                         <p className="text-xs text-gray-500 mt-1">
-                            📅 สร้างเมื่อ: {new Date(schedule.t).toLocaleDateString('th-TH', {
+                            📅 วันที่พิมพ์: {new Date(schedule.t).toLocaleDateString('th-TH', {
                                 year: 'numeric',
                                 month: 'long',
                                 day: 'numeric',

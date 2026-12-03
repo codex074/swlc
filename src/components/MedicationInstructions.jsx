@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { FLOAT_TOLERANCE, getPillColorName, getPillBgColor } from '../utils/constants';
-import { groupConsecutiveDays, formatDayGroups, doseToPillText } from '../utils/pillCalculator';
+import { groupConsecutiveDays, formatDayGroups, doseToPillText, countDoseDays } from '../utils/pillCalculator';
 import { generateQrCodeUrl } from '../utils/speechUtils';
 import { playMedicationAudio, stopAudio } from '../utils/offlineAudio';
 import { PillVisual } from './Pill';
@@ -92,8 +92,8 @@ export default function MedicationInstructions({ option, dateConfig }) {
             default:
                 return (
                     <>
-                        <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-2.236 9.168-5.518" />
+                        <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
                         </svg>
                         <span>ฟังวิธีทานยา</span>
                     </>
@@ -122,8 +122,8 @@ export default function MedicationInstructions({ option, dateConfig }) {
                                     const pillText = doseToPillText(totalDailyDose, mg);
                                     const dayText = formatDayGroups(groupConsecutiveDays(instrDays));
                                     const freq = instrDays.length;
-                                    const numberOfWeeks = days / 7;
-                                    const totalPhysicalPillsNeeded = Math.ceil((totalDailyDose / mg) * freq * numberOfWeeks);
+                                    const doseDays = countDoseDays(instrDays, days, dateConfig?.startDate);
+                                    const totalPhysicalPillsNeeded = Math.ceil((totalDailyDose / mg) * doseDays);
                                     const pillCountText = totalPhysicalPillsNeeded > 0 ? `${totalPhysicalPillsNeeded} เม็ด/${periodText}` : '';
 
                                     return (

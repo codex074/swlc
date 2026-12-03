@@ -227,7 +227,7 @@ function CalculatorApp() {
       <div className="container mx-auto px-4 py-6 max-w-6xl" id="main-content">
         {/* Header */}
         <div className="relative mb-8 pt-2">
-          <div className="absolute top-0 left-0 flex gap-2">
+          <div className="flex flex-wrap justify-center gap-2 mb-4 md:absolute md:top-0 md:left-0 md:mb-0 md:justify-start z-10">
             <button
               onClick={() => setSidebarOpen(true)}
               className="bg-gray-500 text-white px-3 py-2 rounded-md hover:bg-gray-600 transition-colors flex items-center gap-2 text-sm shadow-md"

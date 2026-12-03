@@ -309,3 +309,16 @@ export function calculateDailyDose(pills) {
         return sum + p.mg * p.count * multiplier;
     }, 0);
 }
+
+// Count how many times a dose is taken on the given weekdays (0 = Sunday) within the period.
+// startDate (YYYY-MM-DD) is only needed when the period is not a whole number of weeks.
+export function countDoseDays(doseDays, days, startDate) {
+    const fullWeeks = Math.floor(days / 7);
+    const extraDays = days % 7;
+    const startDay = extraDays > 0 ? new Date(startDate).getUTCDay() : 0;
+    let count = doseDays.length * fullWeeks;
+    for (let i = 0; i < extraDays; i++) {
+        if (doseDays.includes((startDay + i) % 7)) count++;
+    }
+    return count;
+}
